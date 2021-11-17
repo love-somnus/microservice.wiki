@@ -372,7 +372,7 @@ Spring Authorization Server提供了三个DDL脚本，授权服务器要求客�
 
 #### 七、测试
 
-- 授权码流程
+- `授权码流程`
 
 1. 获取授权码
 
@@ -394,21 +394,37 @@ http://192.168.97.101:8002/oauth2/authorize?client_id=micro-client&response_type
 
 2. 根据授权码获取token
 
-> Authorization： 携带具体的 clientId: clientSecret 的base64的值
->
-> grant_type=authorization_code 表示采用的方式是授权码
->
-> code=tDrZ-LcQDG0julJBcGY5mjtXpE04mpmXj：上一步获取到的授权码
->
-> redirect_uri=[https://www.baidu.com](https://www.baidu.com)：
+**方式一**， 在 HTTP 请求头部信息中增加 Authorization 请求，Key 为 Authorization 值为 `Basic base64({client_id}:{client_secret})`。如：
 
-```URL
- curl -i -X POST \
-   -H "Authorization:Basic Y3Nkbjpjc2RuMTIz" \
- 'http://192.168.97.101:8002/oauth2/token?grant_type=authorization_code&code=tDrZ-LcQDG0julJBcGY5mjtXpE04mpmXjWr9vr0-rQFP7UuNFIP6kFArcYwYo4U-iZXFiDcK4p0wihS_iUv4CBnlYRt79QDoBBXMmQBBBm9jCblEJFHZS-WalCoob6aQ&redirect_uri=https%3A%2F%2Fwww.baidu.com'
-```
+> POST /connect/token HTTP/1.1
+> Content-Type: application/x-www-form-urlencoded
+> Authorization: Basic bWljcm8tY2xpZW50Om1pY3JvLXNlY3JldA==
+>
+> grant_type=authorization_code
+>
+> &code=SplxlOBeZQQYbYS6WxSbIA
+>
+> &redirect_uri=https://www.baidu.com
 
-- 客户端流程
+**方式二**，将 `client_id` 和 `client_secret` 直接做为请求参数的一部份，一并提交，即合并 3. 需要的参数 共需要提交5个HTTP参数
+
+> POST /connect/token HTTP/1.1
+> Content-Type: application/x-www-form-urlencoded
+> Authorization: Basic bWljcm8tY2xpZW50Om1pY3JvLXNlY3JldA==
+>
+> grant_type=authorization_code
+>
+> &code=SplxlOBeZQQYbYS6WxSbIA
+>
+> &redirect_uri=https://www.baidu.com
+>
+> &client_id=micro-client
+>
+> &client_secret=micro-secret
+
+![jpg](https://i.postimg.cc/XYwtghx0/QQ-20211117210953.png)
+
+- `客户端流程`
 
 > 此模式下，没有用户的参与，只有客户端和授权服务器之间的参与。
 
