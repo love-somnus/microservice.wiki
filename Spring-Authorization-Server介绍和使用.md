@@ -376,9 +376,12 @@ Spring Authorization Server提供了三个DDL脚本，授权服务器要求客�
 
 1. 获取授权码
 
-> client_id=client_id  应用id
+> client_id=micro-client  应用id
+>
 > response_type=code   返回类型，这里请填写：code
+>
 > scope=openid message.read message.write    具体请求的权限 获取多个权限以空格分开
+>
 > redirect_uri=[https://www.baidu.com ](https://www.baidu.com)  用户确认授权后，重定向的url地址
 
 ```url
