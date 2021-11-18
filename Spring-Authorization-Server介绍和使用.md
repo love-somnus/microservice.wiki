@@ -372,14 +372,14 @@ Spring Authorization Server提供了三个DDL脚本，授权服务器要求客�
 
 #### 七、测试
 
-- `授权码流程`
+##### 7.1  [授权码流程（Authorization Code）]()
 
 1. 获取授权码
 
-> client_id=client_id：表示客户端是谁
-> response_type=code：表示返回授权码
-> scope=openid message.read message.write：获取多个权限以空格分开
-> redirect_uri=[https://www.baidu.com](https://www.baidu.com)：跳转请求，用户同意或拒绝后
+> client_id=client_id  应用id
+> response_type=code   返回类型，这里请填写：code
+> scope=openid message.read message.write    具体请求的权限 获取多个权限以空格分开
+> redirect_uri=[https://www.baidu.com ](https://www.baidu.com)  用户确认授权后，重定向的url地址
 
 ```url
 GET 
@@ -392,11 +392,18 @@ http://192.168.97.101:8002/oauth2/authorize?client_id=micro-client&response_type
 
 [![QQ-20211117201403.png](https://i.postimg.cc/Hk92VtZz/QQ-20211117201403.png)](https://postimg.cc/v4D9K5dx)
 
+Code授权码具有以下特点：
+
+1. 每次授权产生的Code码都不一样
+2. Code码用完即废，不能二次使用
+3. 一个Code的有效期默认为五分钟，超时自动作废
+4. 每次授权产生新Code码，会导致旧Code码立即作废，即使旧Code码尚未使用
+
 2. 根据授权码获取token
 
 **方式一**， 在 HTTP 请求头部信息中增加 Authorization 请求，Key 为 Authorization 值为 `Basic base64({client_id}:{client_secret})`。如：
 
-> POST /connect/token HTTP/1.1
+> POST  http://192.168.97.101:8002/oauth2/token HTTP/1.1
 > Content-Type: application/x-www-form-urlencoded
 > Authorization: Basic bWljcm8tY2xpZW50Om1pY3JvLXNlY3JldA==
 >
@@ -406,11 +413,10 @@ http://192.168.97.101:8002/oauth2/authorize?client_id=micro-client&response_type
 >
 > &redirect_uri=https://www.baidu.com
 
-**方式二**，将 `client_id` 和 `client_secret` 直接做为请求参数的一部份，一并提交，即合并 3. 需要的参数 共需要提交5个HTTP参数
+**方式二**，将 `client_id` 和 `client_secret` 直接做为请求参数的一部份，一并提交， 需要的参数 共需要提交5个HTTP参数
 
-> POST /connect/token HTTP/1.1
+> POST http://192.168.97.101:8002/oauth2/token HTTP/1.1
 > Content-Type: application/x-www-form-urlencoded
-> Authorization: Basic bWljcm8tY2xpZW50Om1pY3JvLXNlY3JldA==
 >
 > grant_type=authorization_code
 >
@@ -424,17 +430,22 @@ http://192.168.97.101:8002/oauth2/authorize?client_id=micro-client&response_type
 
 ![jpg](https://i.postimg.cc/XYwtghx0/QQ-20211117210953.png)
 
-- `客户端流程`
 
-> 此模式下，没有用户的参与，只有客户端和授权服务器之间的参与。
 
-```url
-curl -i -X POST \
-   -H "Authorization:Basic Y3Nkbjpjc2RuMTIz" \
- 'http://192.168.97.101:8002/oauth2/token?grant_type=client_credentials'
-```
+##### 7.2  [凭证式（Client Credentials）]()
 
-[![QQ-20211117202726.png](https://i.postimg.cc/wv1x10Vs/QQ-20211117202726.png)](https://postimg.cc/FdQXqbw9)
+上述模式获取的都是用户的 `Access-Token`，代表用户对第三方应用的授权， 在OAuth2.0中还有一种针对 Client级别的授权， 即：`Client-Token`，代表应用自身的资源授权
+
+>POST http://192.168.97.101:8002/oauth2/token HTTP/1.1
+>Content-Type: application/x-www-form-urlencoded
+>
+>grant_type=client_credentials
+>
+>&client_id=micro-client
+>
+>&client_secret=micro-secret
+
+[![QQ-20211117202726.png](https://i.postimg.cc/XqsMVrHL/QQ-20211118142701.png)]()
 
 #### 八、授权服务端点
 
