@@ -128,9 +128,9 @@ public abstract class JwksUtil {
 
 ```xml
 <dependency>
-    <groupId>org.springframework.boot</groupId>
-    <artifactId>spring-boot-oauth2-resource-server</artifactId>
- </dependency>
+    <groupId>org.springframework.security</groupId>
+    <artifactId>spring-security-oauth2-resource-server</artifactId>
+</dependency>
 ```
 
 现在如果你要增加OAuth2.0 Authorization Server支持的话，额外引入下面的依赖就可以了：
