@@ -485,3 +485,8 @@ curl -i -X GET \
 
 [![QQ-20211117204002.png](https://i.postimg.cc/fLRCm0td/QQ-20211117204002.png)](https://postimg.cc/B8R2GbCZ)
 
+- 查看信息
+```url
+curl -i -X GET \
+ 'http://192.168.97.101:8002/.well-known/openid-configuration'
+```
