@@ -371,7 +371,7 @@ Spring Authorization Server提供了三个DDL脚本，授权服务器要求客�
 ![https://segmentfault.com/img/bVcTu42](https://segmentfault.com/img/bVcTu42)
 
 #### 七、测试
-
+- [官方例子](https://github.com/spring-projects/spring-authorization-server/tree/0.2.0/samples/boot/oauth2-integration)
 ##### 7.1  [授权码流程（Authorization Code）]()
 
 1. 获取授权码
@@ -453,7 +453,7 @@ Code授权码具有以下特点：
 #### 八、授权服务端点
 
 - 令牌自省端点
-
+> OAuth2TokenIntrospectionEndpointFilter
 ```url
 curl -i -X POST \
  'http://192.168.97.101:8002/oauth2/introspect'
@@ -462,7 +462,7 @@ curl -i -X POST \
 [![QQ-20211117203256.png](https://i.postimg.cc/cHh7J1FJ/QQ-20211117203256.png)](https://postimg.cc/cgKt9Wyq)
 
 - 令牌废除端点
-
+> OAuth2TokenRevocationEndpointFilter
 ```url
 curl -i -X POST \
  'http://192.168.97.101:8002/oauth2/revoke?token=令牌'
@@ -477,7 +477,7 @@ curl -i -X POST \
 ```
 
 - 查看jwk信息
-
+> NimbusJwkSetEndpointFilter
 ```url
 curl -i -X GET \
  'http://192.168.97.101:8002/oauth2/jwks'
@@ -485,7 +485,8 @@ curl -i -X GET \
 
 [![QQ-20211117204002.png](https://i.postimg.cc/fLRCm0td/QQ-20211117204002.png)](https://postimg.cc/B8R2GbCZ)
 
-- 查看信息
+- 请求元数据
+> OAuth2AuthorizationServerMetadataEndpointFilter
 ```url
 curl -i -X GET \
  'http://192.168.97.101:8002/.well-known/openid-configuration'
