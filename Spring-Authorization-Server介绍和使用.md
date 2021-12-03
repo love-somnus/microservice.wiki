@@ -456,7 +456,7 @@ Code授权码具有以下特点：
 > OAuth2TokenIntrospectionEndpointFilter
 ```url
 curl -i -X POST \
- 'http://192.168.97.101:8002/oauth2/introspect'
+ 'http://192.168.97.101:8002/oauth2/introspect?token=令牌'
 ```
 
 [![QQ-20211117203256.png](https://i.postimg.cc/cHh7J1FJ/QQ-20211117203256.png)](https://postimg.cc/cgKt9Wyq)
