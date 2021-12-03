@@ -86,12 +86,12 @@ curl -i -X GET \
     - OAuth2AuthorizationCodeRequestAuthenticationConverter#convert 从请求中提取参数
     - OAuth2AuthorizationCodeRequestAuthenticationProvider#authenticate认证，生成 code
         - OAuth2AuthorizationCodeRequestAuthenticationProvider#authenticateAuthorizationRequest
-        JdbcRegisteredClientRepository#findByClientId 查询客户端
-        OAuth2AuthenticationValidator#validate 验证重定向 URL
-        JdbcOAuth2AuthorizationConsentService#findById
-        OAuth2AuthorizationCodeRequestAuthenticationProvider#generateAuthorizationCode 生成授权码
-        JdbcOAuth2AuthorizationService#save 保存 OAuth2Authorization 对象
-        构建 OAuth2AuthorizationCodeRequestAuthenticationToken 对象
+            - JdbcRegisteredClientRepository#findByClientId 查询客户端
+            - OAuth2AuthenticationValidator#validate 验证重定向 URL
+            - JdbcOAuth2AuthorizationConsentService#findById
+            - OAuth2AuthorizationCodeRequestAuthenticationProvider#generateAuthorizationCode 生成授权码
+            - JdbcOAuth2AuthorizationService#save 保存 OAuth2Authorization 对象
+            - 构建 OAuth2AuthorizationCodeRequestAuthenticationToken 对象
     - OAuth2AuthorizationEndpointFilter#sendAuthorizationResponse 生成带授权码的重定向 URL
 
 与用户直接相关:
