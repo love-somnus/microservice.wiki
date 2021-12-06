@@ -69,7 +69,7 @@ curl -i -X GET \
 
 ```url
 curl -i -X GET \
- 'http://192.168.97.101:8002/.well-known/openid-configuration'
+ 'http://192.168.97.101:8000/oauth2/.well-known/openid-configuration'
 ```
 [![QQ-20211203110648.png](https://i.postimg.cc/X7DGRSCV/QQ-20211203110648.png)](https://postimg.cc/9rZQ9kbS)
 
